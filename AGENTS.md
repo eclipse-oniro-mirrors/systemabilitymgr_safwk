@@ -67,6 +67,7 @@ test/
 | 本地登记/Publish、状态/运行标记、原因、缓存等概念 | [术语表](docs/knowledge/glossary.md) |
 | SA对象、Profile、LSA、阶段任务、监听与缓存项的关系/生命周期 | [业务实体知识](docs/knowledge/safwk-Entity.md) |
 | 进程启动、依赖、按需启停、通知、原因取数、缓存、诊断及跨语言机制 | [技术机制知识](docs/knowledge/safwk-Technology.md) |
+| 对外API面盘点、API契约、场景用法与变更边界 | [API知识库](docs/api-knowledge/README.md) |
 
 按任务先读相关概念与机制，再沿源码导航核查当前实现；修改前读编码约束。资料与当前实现的差异在架构及机制中说明，不以导航摘要替代实现依据。
 
