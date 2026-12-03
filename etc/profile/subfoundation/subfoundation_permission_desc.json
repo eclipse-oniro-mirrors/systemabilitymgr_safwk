@@ -116,6 +116,11 @@
             "description" : "Permission required for FMS to access internal connectivity."
         },
         {
+            "name" : "ohos.permission.GET_SENSITIVE_PERMISSIONS",
+            "said" : "403",
+            "description" : "Permission required for FMS to register permission state change callback for form data proxy."
+        },
+        {
             "name" : "ohos.permission.GET_RUNNING_INFO",
             "said" : "185",
             "description" : "Permission required for get appliation running info."
