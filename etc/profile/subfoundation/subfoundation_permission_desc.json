@@ -241,6 +241,31 @@
             "description" : "Permission required for ANS to access distributed hardware device manager service."
         },
         {
+            "name" : "ohos.permission.GET_INSTALLED_BUNDLE_LIST",
+            "said" : "3203",
+            "description" : "Permission required for ANS to query installed bundles via BundleManager GetBundleInfosV9."
+        },
+        {
+            "name" : "ohos.permission.BUNDLE_ACTIVE_INFO",
+            "said" : "3203",
+            "description" : "Permission required for ANS to report bundle active events to usage statistics."
+        },
+        {
+            "name" : "ohos.permission.RUNNING_STATE_OBSERVER",
+            "said" : "3203",
+            "description" : "Permission required for ANS to register application state observer."
+        },
+        {
+            "name" : "ohos.permission.ACCESS_BLUETOOTH",
+            "said" : "3203",
+            "description" : "Permission required for ANS extended notification subscription to check Bluetooth pairing state."
+        },
+        {
+            "name" : "ohos.permission.USE_BLUETOOTH",
+            "said" : "3203",
+            "description" : "Permission required for ANS extended notification subscription to check Bluetooth switch state."
+        },
+        {
             "name" : "ohos.permission.VIBRATE",
             "said" : "3204",
             "description" : "Permission required for notification to vibrate."
@@ -279,6 +304,16 @@
             "name" : "ohos.permission.GRANT_SENSITIVE_PERMISSIONS",
             "said" : "3203",
             "description" : "Permission required for ANS to publish notification.event.PUSH_AGENT to subscribers that require the publisher to hold this permission."
+        },
+        {
+            "name" : "ohos.permission.READ_CONTACTS",
+            "said" : "3203",
+            "description" : "Permission required for ANS do-not-disturb to query contacts (specified-contact policy) via contactsdataability."
+        },
+        {
+            "name" : "ohos.permission.READ_CALL_LOG",
+            "said" : "3203",
+            "description" : "Permission required for ANS do-not-disturb to query call log (repeat-call policy) via calllogability."
         }
     ],
     "mkdir" :[
