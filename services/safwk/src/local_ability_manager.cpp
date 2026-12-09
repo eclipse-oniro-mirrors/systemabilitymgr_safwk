@@ -476,7 +476,22 @@ bool LocalAbilityManager::OnStopAbility(int32_t systemAbilityId)
         return false;
     }
     ability->Stop();
+    CloseSaSo(systemAbilityId);
     return true;
+}
+
+void LocalAbilityManager::CloseSaSo(int32_t saId)
+{
+    SaProfile saProfile;
+    if (!profileParser_->GetProfile(saId, saProfile) || !saProfile.independentUnload) {
+        return;
+    }
+    if (profileParser_->IsSoShared(saId)) {
+        HILOGI(TAG, "SA:%{public}d so is shared, skip unload", saId);
+        return;
+    }
+    profileParser_->CloseSo(saId);
+    RemoveAbility(saId);
 }
 
 SystemAbility* LocalAbilityManager::GetAbility(int32_t systemAbilityId)

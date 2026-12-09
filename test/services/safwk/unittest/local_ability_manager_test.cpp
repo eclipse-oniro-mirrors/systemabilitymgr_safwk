@@ -463,6 +463,107 @@ HWTEST_F(LocalAbilityManagerTest, RemoveAbility002, TestSize.Level3)
 }
 
 /**
+ * @tc.name: CloseSaSo001
+ * @tc.desc: test CloseSaSo, unload so and remove ability when independent unload is enabled
+ * @tc.type: FUNC
+ * @tc.require: 20260831443484
+ */
+HWTEST_F(LocalAbilityManagerTest, CloseSaSo001, TestSize.Level1)
+{
+    DTEST_LOG << "CloseSaSo001 start" << std::endl;
+    MockSaRealize *sysAby = new MockSaRealize(SAID, false);
+    sysAby->abilityState_ = SystemAbilityState::ACTIVE;
+    LocalAbilityManager::GetInstance().localAbilityMap_[SAID] = sysAby;
+    auto& saProfileList = LocalAbilityManager::GetInstance().profileParser_->saProfiles_;
+    saProfileList.clear();
+    int dummySoHandle = 0;
+    SaProfile saProfile;
+    saProfile.saId = SAID;
+    saProfile.libPath = "/data/test/libtest.z.so";
+    saProfile.independentUnload = true;
+    saProfile.handle = &dummySoHandle;
+    saProfileList.push_back(saProfile);
+    LocalAbilityManager::GetInstance().CloseSaSo(SAID);
+    EXPECT_EQ(LocalAbilityManager::GetInstance().GetAbility(SAID), nullptr);
+    SaProfile result;
+    bool ret = LocalAbilityManager::GetInstance().profileParser_->GetProfile(SAID, result);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(result.handle, nullptr);
+    saProfileList.clear();
+    LocalAbilityManager::GetInstance().localAbilityMap_.clear();
+    delete sysAby;
+    DTEST_LOG << "CloseSaSo001 end" << std::endl;
+}
+
+/**
+ * @tc.name: CloseSaSo002
+ * @tc.desc: test CloseSaSo, keep ability and so handle when independent unload is disabled
+ * @tc.type: FUNC
+ * @tc.require: 20260831443484
+ */
+HWTEST_F(LocalAbilityManagerTest, CloseSaSo002, TestSize.Level1)
+{
+    DTEST_LOG << "CloseSaSo002 start" << std::endl;
+    MockSaRealize *sysAby = new MockSaRealize(SAID, false);
+    sysAby->abilityState_ = SystemAbilityState::ACTIVE;
+    LocalAbilityManager::GetInstance().localAbilityMap_[SAID] = sysAby;
+    auto& saProfileList = LocalAbilityManager::GetInstance().profileParser_->saProfiles_;
+    saProfileList.clear();
+    int dummySoHandle = 0;
+    SaProfile saProfile;
+    saProfile.saId = SAID;
+    saProfile.libPath = "/data/test/libtest.z.so";
+    saProfile.independentUnload = false;
+    saProfile.handle = &dummySoHandle;
+    saProfileList.push_back(saProfile);
+    LocalAbilityManager::GetInstance().CloseSaSo(SAID);
+    EXPECT_EQ(LocalAbilityManager::GetInstance().GetAbility(SAID), sysAby);
+    SaProfile result;
+    bool ret = LocalAbilityManager::GetInstance().profileParser_->GetProfile(SAID, result);
+    EXPECT_TRUE(ret);
+    EXPECT_NE(result.handle, nullptr);
+    saProfileList.clear();
+    LocalAbilityManager::GetInstance().localAbilityMap_.clear();
+    delete sysAby;
+    DTEST_LOG << "CloseSaSo002 end" << std::endl;
+}
+
+/**
+ * @tc.name: OnStopAbility003
+ * @tc.desc: test OnStopAbility with NOT_LOADED SA and independent unload enabled, idempotent
+ * @tc.type: FUNC
+ * @tc.require: 20260831443484
+ */
+HWTEST_F(LocalAbilityManagerTest, OnStopAbility003, TestSize.Level2)
+{
+    DTEST_LOG << "OnStopAbility003 start" << std::endl;
+    MockSaRealize *mockSa = new MockSaRealize(SAID, false);
+    mockSa->abilityState_ = SystemAbilityState::NOT_LOADED;
+    LocalAbilityManager::GetInstance().localAbilityMap_[SAID] = mockSa;
+    auto& saProfileList = LocalAbilityManager::GetInstance().profileParser_->saProfiles_;
+    saProfileList.clear();
+    int dummySoHandle = 0;
+    SaProfile saProfile;
+    saProfile.saId = SAID;
+    saProfile.libPath = "/data/test/libtest.z.so";
+    saProfile.independentUnload = true;
+    saProfile.handle = &dummySoHandle;
+    saProfileList.push_back(saProfile);
+    bool ret = LocalAbilityManager::GetInstance().OnStopAbility(SAID);
+    EXPECT_TRUE(ret);
+    LocalAbilityManager::GetInstance().CloseSaSo(SAID);
+    LocalAbilityManager::GetInstance().CloseSaSo(SAID);
+    LocalAbilityManager::GetInstance().localAbilityMap_[SAID] = mockSa;
+    bool secondRet = LocalAbilityManager::GetInstance().OnStopAbility(SAID);
+    EXPECT_TRUE(secondRet);
+    EXPECT_EQ(LocalAbilityManager::GetInstance().GetAbility(SAID), nullptr);
+    saProfileList.clear();
+    LocalAbilityManager::GetInstance().localAbilityMap_.clear();
+    delete mockSa;
+    DTEST_LOG << "OnStopAbility003 end" << std::endl;
+}
+
+/**
  * @tc.name: AddSystemAbilityListener001
  * @tc.desc: AddSystemAbilityListener, SA or listenerSA invalid
  * @tc.type: FUNC

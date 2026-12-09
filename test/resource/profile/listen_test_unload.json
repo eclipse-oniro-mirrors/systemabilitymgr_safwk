@@ -1,0 +1,26 @@
+{
+    "process": "listen_test",
+    "systemability": [
+        {
+            "name": 1499,
+            "libpath": "libaudio_rust_sa.dylib.so",
+            "run-on-create": true,
+            "distributed": false,
+            "dump_level": 1
+        },
+        {
+            "name": 1494,
+            "libpath": "liblisten_rust_sa.dylib.so",
+            "independent-unload": true,
+            "run-on-create": false,
+            "distributed": false,
+            "dump_level": 1,
+            "start-on-demand": [
+                {
+                    "name": "param",
+                    "value": "startup.service.ctl.listen_test"
+                }
+            ]
+        }
+    ]
+}

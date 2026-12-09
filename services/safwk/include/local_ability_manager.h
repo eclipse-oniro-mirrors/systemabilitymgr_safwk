@@ -110,6 +110,8 @@ private:
     bool NeedRegisterOnDemand(const SaProfile& saProfile, int32_t saId);
     bool OnStartAbility(int32_t systemAbilityId);
     bool OnStopAbility(int32_t systemAbilityId);
+    // Close the so loaded by this SA when the SA is independently unloadable.
+    void CloseSaSo(int32_t saId);
     std::string GetTraceTag(const std::string& profilePath);
     bool IsResident();
     bool IsConfigUnused();
