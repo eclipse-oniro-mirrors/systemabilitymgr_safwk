@@ -314,6 +314,11 @@
             "name" : "ohos.permission.READ_CALL_LOG",
             "said" : "3203",
             "description" : "Permission required for ANS do-not-disturb to query call log (repeat-call policy) via calllogability."
+        },
+        {
+            "name" : "ohos.permission.ACCESS_DEVICE_COLLABORATION_SERVICE",
+            "said" : "3203",
+            "description" : "Permission required for ANS to launch the multi-screen collaboration window via DMS when a notification is clicked."
         }
     ],
     "mkdir" :[
